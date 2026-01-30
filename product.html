@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — 99Clothes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-product">
+  <div id="snow-container"></div>
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <header class="header header-glass">
+    <nav class="nav">
+      <a href="index.html" class="logo">99Clothes</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="account.html">Account</a></li>
+        <li><a href="cart.html">Cart <span class="cart-count" id="nav-cart-count"></span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="signin.html" class="btn btn-ghost">Sign in</a>
+        <a href="signup.html" class="btn btn-ghost">Sign up</a>
+        <a href="sell.html" class="btn btn-primary">Sell</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="product-detail" id="product-detail">
+      <!-- Filled by script from ?id= -->
+      <div class="product-not-found" id="product-not-found" style="display:none;">
+        <h1>Product not found</h1>
+        <a href="shop.html" class="btn btn-primary">Back to shop</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="index.html" class="logo">99Clothes</a>
+      <p class="footer-tagline">Resale that earns trust.</p>
+      <p class="footer-copy">&copy; 99Clothes.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
+  <script>if (typeof initProduct === 'function') initProduct();</script>
+</body>
+</html>

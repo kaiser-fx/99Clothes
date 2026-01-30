@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — 99Clothes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-auth page-signin">
+  <div id="snow-container"></div>
+  <div class="auth-bg"></div>
+  <header class="header">
+    <nav class="nav">
+      <a href="index.html" class="logo">99Clothes</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="account.html">Account</a></li>
+        <li><a href="cart.html">Cart <span class="cart-count" id="nav-cart-count"></span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="signin.html" class="btn btn-ghost active">Sign in</a>
+        <a href="signup.html" class="btn btn-ghost">Sign up</a>
+        <a href="sell.html" class="btn btn-primary">Sell</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card glass">
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to sell, shop, and use your Contribution Points.</p>
+      <form id="signin-form" class="auth-form" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          <span class="field-error" data-error="email"></span>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" placeholder="••••••••" required minlength="6" autocomplete="current-password">
+          <span class="field-error" data-error="password"></span>
+        </label>
+        <label class="field checkbox-inline">
+          <input type="checkbox" name="remember">
+          <span>Remember me</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-large btn-block">Sign in</button>
+      </form>
+      <p class="auth-footer">
+        Don't have an account? <a href="signup.html">Sign up</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('signin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = this.querySelector('[name=email]').value;
+      var pass = this.querySelector('[name=password]').value;
+      if (!email || pass.length < 6) return;
+      localStorage.setItem('99clothes_user', JSON.stringify({ email: email }));
+      window.location.href = 'account.html';
+    });
+    if (typeof updateCartCount === 'function') updateCartCount();
+  </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>99Clothes — Resale Done Right</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-home">
+  <div id="snow-container"></div>
+
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <header class="header header-glass">
+    <nav class="nav">
+      <a href="index.html" class="logo">99Clothes</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="account.html">Account</a></li>
+        <li><a href="cart.html">Cart <span class="cart-count" id="nav-cart-count"></span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="signin.html" class="btn btn-ghost">Sign in</a>
+        <a href="signup.html" class="btn btn-ghost">Sign up</a>
+        <a href="sell.html" class="btn btn-primary">Sell</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Scrolling offers ticker -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span class="ticker-item">✨ New: Use Contribution Points for up to 10% off</span>
+      <span class="ticker-item">🏷️ Free shipping on orders above ₹999</span>
+      <span class="ticker-item">⭐ Warehouse verified — extra 5% off this week</span>
+      <span class="ticker-item">🎁 Refer a friend, get 100 points</span>
+      <span class="ticker-item">✨ New: Use Contribution Points for up to 10% off</span>
+      <span class="ticker-item">🏷️ Free shipping on orders above ₹999</span>
+      <span class="ticker-item">⭐ Warehouse verified — extra 5% off this week</span>
+      <span class="ticker-item">🎁 Refer a friend, get 100 points</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Resale that earns trust.</h1>
+        <p class="hero-subtitle">Sell peer-to-peer or contribute to the warehouse. AI + human verification, dynamic contribution points, and a marketplace built to prevent bad sellers — not just react to them.
+</p>
+        <div class="hero-cta">
+          <a href="sell.html" class="btn btn-primary pulse-cta">Sell P2P</a>
+          <a href="sell.html#contribution" class="btn btn-secondary">Contribute & earn points</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="badge-preview">
+          <span class="badge badge-ai">AI verified</span>
+          <span class="badge badge-warehouse">Warehouse verified</span>
+          <span class="badge badge-brand">Brand verified</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live stats -->
+<section class="stats-strip">
+  <div class="stat">
+    <strong class="stat-num" data-count="1284">0</strong>
+    <span>items reused</span>
+  </div>
+  <div class="stat">
+    <strong class="stat-num" data-count="372">0</strong>
+    <span>warehouse verified</span>
+  </div>
+  <div class="stat">
+    <strong class="stat-num" data-count="94">0</strong>
+    <span>active sellers today</span>
+  </div>
+  <div class="stat">
+    <strong class="stat-num" data-count="1012">0</strong>
+    <span>kg textile waste saved</span>
+  </div>
+</section>
+
+
+    <!-- Two options -->
+    <section id="how-it-works" class="section options-section">
+      <h2 class="section-title">Two ways to sell</h2>
+
+      <article id="option-1" class="option-card option-p2p">
+        <div class="option-header">
+          <span class="option-label">Option 1</span>
+          <h3>Peer-to-peer resale</h3>
+        </div>
+        <p class="option-desc">List directly. Buyers pay with UPI or card. Fast, low-friction resale between users.</p>
+        <ul class="option-list">
+          <li>Seller sets the price</li>
+          <li>Buyers pay normally (UPI / card)</li>
+          <li>AI quality & category check on images</li>
+          <li><strong>Platform commission: ~5%</strong></li>
+        </ul>
+        <div class="option-tag">Low friction · Quick listing</div>
+      </article>
+
+      <article id="option-2" class="option-card option-contribution">
+        <div class="option-header">
+          <span class="option-label">Option 2</span>
+          <h3>Sell to platform (Contribution flow)</h3>
+        </div>
+        <p class="option-desc">Send clothes to our warehouse. We inspect, grade, and you earn Contribution Points.</p>
+        <ul class="option-list">
+          <li>Items manually inspected at warehouse</li>
+          <li>Condition & resale value decided</li>
+          <li>You receive <strong>Contribution Points</strong></li>
+          <li>Points = dynamic value (brand, demand, condition, season)</li>
+        </ul>
+        <div class="points-rule">
+          <strong>Using points:</strong> Redeem on second-hand and brand/thrift products. Points cover <strong>up to 10%</strong> of any product’s final price — protects cash flow, avoids full barter.
+        </div>
+        <div class="option-tag">Guaranteed value · No listing hassle</div>
+      </article>
+    </section>
+
+    <!-- Trust & quality layer -->
+    <section id="trust" class="section trust-section">
+      <h2 class="section-title">Trust & quality layer</h2>
+      <p class="section-intro">Three verification levels so buyers know exactly what they’re getting. This is how we fix the trust issues that hurt earlier resale models.</p>
+
+      <div class="trust-grid">
+        <div class="trust-card" data-level="ai">
+          <div class="trust-icon">
+            <span class="badge badge-ai">AI</span>
+          </div>
+          <h4>AI verified</h4>
+          <p>Image-based quality & category check. Fast, scalable first layer.</p>
+        </div>
+        <div class="trust-card" data-level="warehouse">
+          <div class="trust-icon">
+            <span class="badge badge-warehouse">Warehouse</span>
+          </div>
+          <h4>Warehouse verified</h4>
+          <p>Physically inspected. Condition and authenticity confirmed.</p>
+        </div>
+        <div class="trust-card" data-level="brand">
+          <div class="trust-icon">
+            <span class="badge badge-brand">Brand</span>
+          </div>
+          <h4>Brand verified</h4>
+          <p>Listed by verified brands or thrift partners. Highest assurance.</p>
+        </div>
+      </div>
+
+      <div class="trust-extras">
+        <div class="trust-extra">
+          <span class="icon">⭐</span>
+          <span>Seller reputation score</span>
+        </div>
+        <div class="trust-extra">
+          <span class="icon">🏷️</span>
+          <span>Warehouse verified badge</span>
+        </div>
+        <div class="trust-extra">
+          <span class="icon">🤖</span>
+          <span>AI image verification badge</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section proof-section">
+  <h2 class="section-title">Why users trust 99Clothes</h2>
+
+  <div class="proof-grid">
+    <div class="proof-card">
+      <p>“Sold my jacket in one day. AI check + warehouse badge actually matters.”</p>
+      <span>— Aarav, student seller</span>
+    </div>
+
+    <div class="proof-card">
+      <p>“The points model feels fair. Not like old swap apps.”</p>
+      <span>— Mehak, thrift buyer</span>
+    </div>
+
+    <div class="proof-card">
+      <p>“We list our outlet stock here because verification is better than other platforms.”</p>
+      <span>— Partner thrift store</span>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Features -->
+    <section id="features" class="section features-section">
+      <h2 class="section-title">How we make it work</h2>
+
+      <div class="feature-cards">
+        <article class="feature-card">
+          <div class="feature-num">1</div>
+          <h3>Smart routing</h3>
+          <p>After warehouse inspection, items are either listed on our platform or bulk-sold to partner thrift stores. Fast inventory movement and guaranteed monetization.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-num">2</div>
+          <h3>Dynamic contribution points</h3>
+          <p>Points aren’t flat. We factor in brand popularity, demand trend, condition, and season so points reflect real resale value. Fair and realistic.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-num">3</div>
+          <h3>Brand & thrift marketplace</h3>
+          <p>Brands and thrift stores list directly, get analytics (views, sales, demand). We take commission. Supply stays stable even when user listings dip.</p>
+        </article>
+        <article class="feature-card feature-fraud">
+          <div class="feature-num">4</div>
+          <h3>Fraud & quality control</h3>
+          <ul class="feature-list">
+            <li>Duplicate image detection</li>
+            <li>Fake brand detection (logo check)</li>
+            <li>Abnormal pricing alerts</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Incentives -->
+    <section id="incentives" class="section incentives-section">
+      <h2 class="section-title">Earn more — do better</h2>
+      <p class="section-intro">Bonus points for quality and speed. Inspired by CRED / PopCoins; built for retention.</p>
+
+      <div class="incentives-grid">
+        <div class="incentive-card">
+          <div class="incentive-icon">✨</div>
+          <h4>Consistent quality</h4>
+          <p>Bonus points for listing items that pass verification and get good ratings.</p>
+        </div>
+        <div class="incentive-card">
+          <div class="incentive-icon">📦</div>
+          <h4>Fast shipping</h4>
+          <p>Ship within the promised window and earn extra points.</p>
+        </div>
+        <div class="incentive-card">
+          <div class="incentive-icon">✓</div>
+          <h4>Verified profile</h4>
+          <p>Complete verification (phone, ID, address) for a verified badge and bonus points.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+      <div class="cta-box">
+        <h2>Ready to resale right?</h2>
+        <p>List your first item or send a contribution. We handle verification, trust, and payouts.</p>
+        <div class="cta-buttons">
+          <a href="sell.html" class="btn btn-primary btn-large">Start selling</a>
+          <a href="shop.html" class="btn btn-secondary btn-large">Shop now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="index.html" class="logo">99Clothes</a>
+      <p class="footer-tagline">Resale that earns trust.</p>
+      <p class="footer-copy">&copy; 99Clothes. Concept page.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
+  <script>if (typeof updateCartCount === 'function') updateCartCount();</script>
+</body>
+</html>

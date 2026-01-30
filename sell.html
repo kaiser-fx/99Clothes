@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell — 99Clothes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-sell">
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <header class="header header-glass">
+    <nav class="nav">
+      <a href="index.html" class="logo">99Clothes</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="account.html">Account</a></li>
+        <li><a href="cart.html">Cart <span class="cart-count" id="nav-cart-count"></span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="signin.html" class="btn btn-ghost">Sign in</a>
+        <a href="signup.html" class="btn btn-ghost">Sign up</a>
+        <a href="sell.html" class="btn btn-primary active">Sell</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="section sell-intro">
+      <h1 class="page-title">Sell your clothes</h1>
+      <p class="page-subtitle">Choose how you want to sell: list directly (P2P) or send to our warehouse and earn Contribution Points.</p>
+
+      <div class="sell-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="p2p" role="tab" aria-selected="true">Peer-to-peer (list yourself)</button>
+        <button type="button" class="tab-btn" data-tab="contribution" role="tab" aria-selected="false">Contribute to warehouse (earn points)</button>
+      </div>
+
+      <!-- P2P form -->
+      <form id="form-p2p" class="sell-form active" data-tab="p2p" novalidate>
+        <div class="form-card">
+          <h2>List your item</h2>
+          <p class="form-note">You set the price. We run AI quality & category check. Platform takes ~5% when it sells.</p>
+          <div class="form-grid">
+            <label class="field">
+              <span>Title</span>
+              <input type="text" name="title" placeholder="e.g. Navy Blue Linen Blazer" required minlength="5">
+              <span class="field-error" data-error="title"></span>
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <select name="category" required>
+                <option value="">Select</option>
+                <option value="Tops">Tops</option>
+                <option value="Bottoms">Bottoms</option>
+                <option value="Jackets">Jackets</option>
+                <option value="Dresses">Dresses</option>
+                <option value="Ethnic">Ethnic</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Price (₹)</span>
+              <input type="number" name="price" placeholder="999" required min="100" step="1">
+              <span class="field-error" data-error="price"></span>
+            </label>
+            <label class="field">
+              <span>Condition</span>
+              <select name="condition" required>
+                <option value="">Select</option>
+                <option value="Like New">Like New</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+              </select>
+            </label>
+            <label class="field full">
+              <span>Description</span>
+              <textarea name="description" rows="3" placeholder="Size, brand, any flaws..." required minlength="20"></textarea>
+              <span class="field-error" data-error="description"></span>
+            </label>
+            <label class="field full">
+              <span>Photo (image URL for demo)</span>
+              <input type="url" name="image" placeholder="https://example.com/photo.jpg" required>
+              <span class="field-error" data-error="image"></span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">Submit for AI verification</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Contribution form -->
+      <form id="form-contribution" class="sell-form" data-tab="contribution" novalidate>
+        <div class="form-card">
+          <h2>Contribute to warehouse</h2>
+          <p class="form-note">We inspect at warehouse and assign dynamic Contribution Points (brand, demand, condition, season). Points can be used for up to 10% of any purchase.</p>
+          <div class="form-grid">
+            <label class="field full">
+              <span>Number of items (approx)</span>
+              <input type="number" name="itemCount" placeholder="e.g. 5" required min="1" max="50">
+              <span class="field-error" data-error="itemCount"></span>
+            </label>
+            <label class="field full">
+              <span>Categories (check all that apply)</span>
+              <div class="checkbox-group">
+                <label class="checkbox"><input type="checkbox" name="categories" value="Tops"> Tops</label>
+                <label class="checkbox"><input type="checkbox" name="categories" value="Bottoms"> Bottoms</label>
+                <label class="checkbox"><input type="checkbox" name="categories" value="Jackets"> Jackets</label>
+                <label class="checkbox"><input type="checkbox" name="categories" value="Dresses"> Dresses</label>
+                <label class="checkbox"><input type="checkbox" name="categories" value="Ethnic"> Ethnic</label>
+              </div>
+            </label>
+            <label class="field full">
+              <span>Pickup address</span>
+              <textarea name="address" rows="3" placeholder="Full address for pickup" required minlength="10"></textarea>
+              <span class="field-error" data-error="address"></span>
+            </label>
+            <label class="field">
+              <span>Preferred pickup date</span>
+              <input type="date" name="pickupDate" required>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">Request pickup & earn points</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="index.html" class="logo">99Clothes</a>
+      <p class="footer-tagline">Resale that earns trust.</p>
+      <p class="footer-copy">&copy; 99Clothes.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
+  <script>if (typeof initSell === 'function') initSell();</script>
+</body>
+</html>

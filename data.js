@@ -1,0 +1,132 @@
+/**
+ * 99Clothes — Shared data (products, categories, demo user)
+ * Used by shop.html, product.html, cart, account
+ */
+
+window.PRODUCTS = [
+  {
+    id: '1',
+    title: 'Navy Blue Linen Blazer',
+    category: 'Jackets',
+    price: 2499,
+    condition: 'Like New',
+    verification: 'warehouse',
+    sellerName: 'Priya M.',
+    sellerRep: 4.9,
+    sellerVerified: true,
+    image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=500&fit=crop',
+    description: 'Lightweight linen blazer, perfect for summer. Worn twice. Dry cleaned.',
+    size: 'M',
+    brand: 'Zara',
+    pointsValue: 180,
+  },
+  {
+    id: '2',
+    title: 'White Cotton Kurta',
+    category: 'Ethnic',
+    price: 899,
+    condition: 'Good',
+    verification: 'ai',
+    sellerName: 'Rahul K.',
+    sellerRep: 4.6,
+    sellerVerified: false,
+    image: 'https://images.unsplash.com/photo-1583391730482-723b2d2a6266?w=400&h=500&fit=crop',
+    description: 'Hand-block printed cotton kurta. Minor wear on collar.',
+    size: 'L',
+    brand: 'FabIndia',
+    pointsValue: 65,
+  },
+  {
+    id: '3',
+    title: 'High-Waist Denim Jeans',
+    category: 'Bottoms',
+    price: 1299,
+    condition: 'Like New',
+    verification: 'brand',
+    sellerName: '99Clothes Thrift',
+    sellerRep: 5.0,
+    sellerVerified: true,
+    image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&h=500&fit=crop',
+    description: 'Levi\'s 501. Brand verified. True to size.',
+    size: '32',
+    brand: 'Levi\'s',
+    pointsValue: 95,
+  },
+  {
+    id: '4',
+    title: 'Floral Midi Dress',
+    category: 'Dresses',
+    price: 1599,
+    condition: 'Like New',
+    verification: 'warehouse',
+    sellerName: 'Ananya S.',
+    sellerRep: 4.8,
+    sellerVerified: true,
+    image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop',
+    description: 'Viscose blend. Fits S–M. No stains.',
+    size: 'S',
+    brand: 'H&M',
+    pointsValue: 115,
+  },
+  {
+    id: '5',
+    title: 'Oversized Cotton T-Shirt',
+    category: 'Tops',
+    price: 499,
+    condition: 'Good',
+    verification: 'ai',
+    sellerName: 'Vikram J.',
+    sellerRep: 4.5,
+    sellerVerified: false,
+    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop',
+    description: 'Unisex oversized tee. Soft wash. Minor pilling.',
+    size: 'L',
+    brand: 'Uniqlo',
+    pointsValue: 35,
+  },
+  {
+    id: '6',
+    title: 'Wool Blend Coat',
+    category: 'Jackets',
+    price: 3499,
+    condition: 'Like New',
+    verification: 'warehouse',
+    sellerName: 'Meera P.',
+    sellerRep: 4.9,
+    sellerVerified: true,
+    image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&h=500&fit=crop',
+    description: 'Warm winter coat. 70% wool. Dry cleaned.',
+    size: 'M',
+    brand: 'Mango',
+    pointsValue: 250,
+  },
+];
+
+window.CATEGORIES = ['All', 'Tops', 'Bottoms', 'Jackets', 'Dresses', 'Ethnic'];
+
+window.VERIFICATION_LABELS = {
+  ai: 'AI verified',
+  warehouse: 'Warehouse verified',
+  brand: 'Brand verified',
+};
+
+/** Demo user for account page */
+window.DEMO_USER = {
+  name: 'Demo User',
+  email: 'demo@99clothes.com',
+  points: 1240,
+  level: 'Curator',
+  reputation: 4.7,
+  verified: true,
+  orders: [
+    { id: 'O001', date: '2025-01-28', total: 2499, status: 'Delivered', items: ['Navy Blue Linen Blazer'] },
+    { id: 'O002', date: '2025-01-15', total: 899, status: 'Delivered', items: ['White Cotton Kurta'] },
+  ],
+  contributions: [
+    { id: 'C001', date: '2025-01-20', points: 95, items: 2, status: 'Points credited' },
+    { id: 'C002', date: '2025-01-10', points: 65, items: 1, status: 'Points credited' },
+  ],
+  listings: [
+    { id: 'L001', title: 'Floral Midi Dress', price: 1599, status: 'Sold', date: '2025-01-22' },
+  ],
+};
