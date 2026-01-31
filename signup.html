@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign up — 99Clothes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body class="page-auth page-signup">
   <div id="snow-container"></div>
   <div class="auth-bg"></div>
@@ -46,7 +50,8 @@
         </label>
         <label class="field">
           <span>Password</span>
-          <input type="password" name="password" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+          <input type="password" name="password" placeholder="Min 6 characters" required minlength="6"
+            autocomplete="new-password">
           <span class="field-error" data-error="password"></span>
         </label>
         <label class="field checkbox-inline">
@@ -64,16 +69,36 @@
   <script src="data.js"></script>
   <script src="script.js"></script>
   <script>
-    document.getElementById('signup-form').addEventListener('submit', function(e) {
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var name = this.querySelector('[name=name]').value;
       var email = this.querySelector('[name=email]').value;
-      var pass = this.querySelector('[name=password]').value;
-      if (!name || !email || pass.length < 6) return;
-      localStorage.setItem('99clothes_user', JSON.stringify({ name: name, email: email }));
-      window.location.href = 'account.html';
+      // var pass = this.querySelector('[name=password]').value;
+
+      if (!name || !email) return;
+
+      var btn = this.querySelector('button[type="submit"]');
+      btn.textContent = 'Creating account...';
+      btn.disabled = true;
+
+      setTimeout(function () {
+        localStorage.setItem('99clothes_user', JSON.stringify({
+          name: name,
+          email: email,
+          // Add some default starter values for the new user
+          points: 50,
+          level: 'Newcommer',
+          reputation: 5.0,
+          verified: false,
+          orders: [],
+          contributions: [],
+          listings: []
+        }));
+        window.location.href = 'account.html';
+      }, 800);
     });
     if (typeof updateCartCount === 'function') updateCartCount();
   </script>
 </body>
+
 </html>

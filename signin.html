@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign in — 99Clothes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body class="page-auth page-signin">
   <div id="snow-container"></div>
   <div class="auth-bg"></div>
@@ -41,7 +45,8 @@
         </label>
         <label class="field">
           <span>Password</span>
-          <input type="password" name="password" placeholder="••••••••" required minlength="6" autocomplete="current-password">
+          <input type="password" name="password" placeholder="••••••••" required minlength="6"
+            autocomplete="current-password">
           <span class="field-error" data-error="password"></span>
         </label>
         <label class="field checkbox-inline">
@@ -59,15 +64,27 @@
   <script src="data.js"></script>
   <script src="script.js"></script>
   <script>
-    document.getElementById('signin-form').addEventListener('submit', function(e) {
+    document.getElementById('signin-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var email = this.querySelector('[name=email]').value;
-      var pass = this.querySelector('[name=password]').value;
-      if (!email || pass.length < 6) return;
-      localStorage.setItem('99clothes_user', JSON.stringify({ email: email }));
-      window.location.href = 'account.html';
+      // var pass = this.querySelector('[name=password]').value; // Mock password check
+
+      if (!email) return;
+
+      // Simulate network delay for effect
+      var btn = this.querySelector('button[type="submit"]');
+      var originalText = btn.textContent;
+      btn.textContent = 'Signing in...';
+      btn.disabled = true;
+
+      setTimeout(function () {
+        // Save to localStorage
+        localStorage.setItem('99clothes_user', JSON.stringify({ email: email }));
+        window.location.href = 'account.html';
+      }, 800);
     });
     if (typeof updateCartCount === 'function') updateCartCount();
   </script>
 </body>
+
 </html>

@@ -395,56 +395,102 @@
 
   // ----- Account page -----
   function initAccount() {
-  updateCartCount();
+    updateCartCount();
 
-  const user = window.DEMO_USER || {};
+    // Check if user is logged in
+    const storedUser = localStorage.getItem('99clothes_user');
+    if (!storedUser) {
+      window.location.href = 'signin.html';
+      return;
+    }
 
-  document.getElementById('profile-info').innerHTML =
-    '<p><strong>' + (user.name || '') + '</strong></p>' +
-    '<p>' + (user.email || '') + '</p>' +
-    '<p>Level: ' + (user.level || '') + ' · Reputation: ' + (user.reputation || '') + ' ★</p>' +
-    (user.verified ? '<p><span class="badge badge-warehouse">Verified profile</span></p>' : '');
+    const localUser = JSON.parse(storedUser);
+    // Merge with demo data to show populated fields for the demo experience
+    const user = { ...window.DEMO_USER, ...localUser };
 
-  document.getElementById('points-value').textContent =
-    (user.points || 0).toLocaleString('en-IN');
+    // Update profile info
+    const profileInfo = document.getElementById('profile-info');
+    if (profileInfo) {
+      profileInfo.innerHTML =
+        '<p><strong>' + (user.name || 'User') + '</strong></p>' +
+        '<p>' + (user.email || '') + '</p>' +
+        '<p>Level: ' + (user.level || 'Member') + ' · Reputation: ' + (user.reputation || '5.0') + ' ★</p>' +
+        (user.verified ? '<p><span class="badge badge-warehouse">Verified profile</span></p>' : '');
+    }
 
-  const orders = user.orders || [];
-  document.getElementById('orders-tbody').innerHTML =
-    orders.map(function (o) {
-      return (
-        '<tr><td>' + o.id + '</td><td>' + o.date + '</td><td>' +
-        (o.items || []).join(', ') + '</td>' +
-        '<td>₹' + (o.total || 0).toLocaleString('en-IN') +
-        '</td><td>' + (o.status || '') + '</td></tr>'
-      );
-    }).join('') || '<tr><td colspan="5">No orders yet.</td></tr>';
+    const pointsVal = document.getElementById('points-value');
+    if (pointsVal) {
+      pointsVal.textContent = (user.points || 0).toLocaleString('en-IN');
+    }
 
-  const contributions = user.contributions || [];
-  document.getElementById('contributions-tbody').innerHTML =
-    contributions.map(function (c) {
-      return (
-        '<tr><td>' + c.id + '</td><td>' + c.date + '</td><td>' +
-        (c.items || 0) + '</td>' +
-        '<td>' + (c.points || 0) + '</td><td>' +
-        (c.status || '') + '</td></tr>'
-      );
-    }).join('') || '<tr><td colspan="5">No contributions yet.</td></tr>';
+    // Render lists (using demo data if available, else empty)
+    const orders = user.orders || [];
+    const ordersTable = document.getElementById('orders-tbody');
+    if (ordersTable) {
+      ordersTable.innerHTML =
+        orders.map(function (o) {
+          return (
+            '<tr><td>' + o.id + '</td><td>' + o.date + '</td><td>' +
+            (o.items || []).join(', ') + '</td>' +
+            '<td>₹' + (o.total || 0).toLocaleString('en-IN') +
+            '</td><td>' + (o.status || '') + '</td></tr>'
+          );
+        }).join('') || '<tr><td colspan="5">No orders yet.</td></tr>';
+    }
 
-  const listings = user.listings || [];
-  document.getElementById('listings-tbody').innerHTML =
-    listings.map(function (l) {
-      return (
-        '<tr><td>' + (l.title || '') + '</td><td>₹' +
-        (l.price || 0).toLocaleString('en-IN') +
-        '</td><td>' + (l.status || '') +
-        '</td><td>' + (l.date || '') + '</td></tr>'
-      );
-    }).join('') || '<tr><td colspan="4">No P2P listings yet.</td></tr>';
+    const contributions = user.contributions || [];
+    const contribTable = document.getElementById('contributions-tbody');
+    if (contribTable) {
+      contribTable.innerHTML =
+        contributions.map(function (c) {
+          return (
+            '<tr><td>' + c.id + '</td><td>' + c.date + '</td><td>' +
+            (c.items || 0) + '</td>' +
+            '<td>' + (c.points || 0) + '</td><td>' +
+            (c.status || '') + '</td></tr>'
+          );
+        }).join('') || '<tr><td colspan="5">No contributions yet.</td></tr>';
+    }
 
-  // ✅ NEW
-  renderWalletFromUser(user);
-  renderImpactFromUser(user);
-}
+    const listings = user.listings || [];
+    const listingsTable = document.getElementById('listings-tbody');
+    if (listingsTable) {
+      listingsTable.innerHTML =
+        listings.map(function (l) {
+          return (
+            '<tr><td>' + (l.title || '') + '</td><td>₹' +
+            (l.price || 0).toLocaleString('en-IN') +
+            '</td><td>' + (l.status || '') +
+            '</td><td>' + (l.date || '') + '</td></tr>'
+          );
+        }).join('') || '<tr><td colspan="4">No P2P listings yet.</td></tr>';
+    }
+
+    // ✅ NEW
+    renderWalletFromUser(user);
+    renderImpactFromUser(user);
+
+    // Logout button handler
+    document.getElementById('logout-btn')?.addEventListener('click', function() {
+      localStorage.removeItem('99clothes_user');
+      window.location.href = 'signin.html';
+    });
+  }
+
+  // Global Auth Check to update Nav
+  function updateGlobalAuth() {
+    const userStr = localStorage.getItem('99clothes_user');
+    const navActions = document.querySelector('.nav-actions');
+    
+    if (userStr && navActions) {
+      // User is logged in, show Account button instead of Sign In/Up
+      // We'll replace the first two buttons (Sign In, Sign Up) with Account and Sign Out
+      // Or just simplify to Account + Sell
+      navActions.innerHTML = 
+        '<a href="account.html" class="btn btn-ghost">Account</a>' +
+        '<a href="sell.html" class="btn btn-primary">Sell</a>';
+    }
+  }
 
 
   // ----- Page init -----
@@ -457,6 +503,9 @@
     initHome();
     updateCartCount();
   }
+  
+  // Run global updates
+  updateGlobalAuth();
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) document.documentElement.style.scrollBehavior = 'auto';

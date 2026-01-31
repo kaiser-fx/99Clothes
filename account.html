@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Account — 99Clothes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body class="page-account">
   <div id="snow-container"></div>
   <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
@@ -39,6 +43,8 @@
           <div class="profile-info" id="profile-info">
             <!-- Filled by script -->
           </div>
+          <button id="logout-btn" class="btn btn-ghost btn-small" style="margin-top: 1rem; width: 100%;">Sign
+            Out</button>
         </div>
 
         <div class="account-card points-card">
@@ -47,12 +53,13 @@
             <span class="points-value" id="points-value">0</span>
             <span class="points-label">points</span>
           </div>
-          <p class="points-note">Use up to 10% of any product's price. Earn more by contributing items or selling with good ratings.</p>
+          <p class="points-note">Use up to 10% of any product's price. Earn more by contributing items or selling with
+            good ratings.</p>
         </div>
         <div class="account-card wallet-card">
-        <h2>Points activity</h2>
-        <ul class="wallet-list" id="wallet-list">
-          <!-- filled by script -->
+          <h2>Points activity</h2>
+          <ul class="wallet-list" id="wallet-list">
+            <!-- filled by script -->
           </ul>
         </div>
 
@@ -160,4 +167,5 @@
   <script src="effects.js"></script>
   <script>if (typeof initAccount === 'function') initAccount();</script>
 </body>
+
 </html>
