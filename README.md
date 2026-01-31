@@ -1,4 +1,4 @@
-# 99Clothes — Resale Done Right
+# 99Clothes — Resale that earns Trust
 
 99Clothes is a Peer-to-Peer (P2P) resale and contribution platform focused on reducing textile waste. It features a marketplace for verified pre-loved fashion, a contribution system for earning points, and a seamless shopping experience.
 
@@ -22,11 +22,19 @@ This is a static web application with **Zero Dependencies**. You do not need Nod
 ### Prerequisites
 - A modern web browser (Chrome, Firefox, Edge, Safari).
 
-### how to Run
+### How to Run
 1.  Navigate to the `99Clothes` directory.
 2.  Open `index.html` in your web browser.
 
 Alternatively, you can use a live server extension (like Live Layout in VS Code) for a better experience.
+
+## UI/UX
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/8b36c917-d76c-407e-911f-b13b332a5184" />
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/028afee6-3678-4886-af9d-1ada36535cc9" />
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/8f8a0cda-ad5b-44af-b05d-a85094a52110" />
+<img width="940" height="448" alt="image" src="https://github.com/user-attachments/assets/6dd95325-0686-474e-8644-13ed792ce943" />
+
+
 
 ## Authentication
 The app uses **LocalStorage** to simulate a backend database.
@@ -41,3 +49,7 @@ The app uses **LocalStorage** to simulate a backend database.
 
 ## License
 © 2026 99Clothes. All rights reserved.
+
+
+
+
